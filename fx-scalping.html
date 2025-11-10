@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FXスキャルピング タイミングツール</title>
+    <link rel="stylesheet" href="fx-scalping.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 FXスキャルピング タイミングツール</h1>
+            <div class="header-info">
+                <div class="current-time" id="current-time"></div>
+                <div class="pair-selector">
+                    <label>通貨ペア:</label>
+                    <select id="currency-pair">
+                        <option value="USDJPY">USD/JPY</option>
+                        <option value="EURUSD">EUR/USD</option>
+                        <option value="EURJPY">EUR/JPY</option>
+                        <option value="GBPJPY">GBP/JPY</option>
+                        <option value="GBPUSD">GBP/USD</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- 経済指標カレンダー -->
+        <section class="economic-calendar">
+            <h2>📅 本日の重要経済指標</h2>
+            <div id="calendar-events" class="calendar-events"></div>
+            <div id="market-advice" class="market-advice"></div>
+        </section>
+
+        <!-- 現在のレートと総合判断 -->
+        <section class="current-status">
+            <div class="price-display">
+                <h3>現在レート</h3>
+                <div class="current-price" id="current-price">---</div>
+                <div class="price-change" id="price-change">---</div>
+            </div>
+            <div class="signal-display">
+                <h3>総合シグナル</h3>
+                <div class="signal-badge" id="overall-signal">分析中</div>
+                <div class="signal-strength" id="signal-strength"></div>
+            </div>
+        </section>
+
+        <!-- マルチタイムフレーム分析 -->
+        <section class="timeframe-analysis">
+            <h2>🔍 マルチタイムフレーム分析</h2>
+            <div class="timeframes">
+                <!-- 4時間足 -->
+                <div class="timeframe-card">
+                    <h3>4時間足（トレンド）</h3>
+                    <div class="trend-indicator" id="trend-4h">
+                        <span class="trend-label">トレンド:</span>
+                        <span class="trend-value">---</span>
+                    </div>
+                    <div class="indicators">
+                        <div class="indicator">
+                            <span>MA20:</span>
+                            <span id="ma20-4h">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>MA50:</span>
+                            <span id="ma50-4h">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>RSI:</span>
+                            <span id="rsi-4h">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>MACD:</span>
+                            <span id="macd-4h">---</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15分足 -->
+                <div class="timeframe-card">
+                    <h3>15分足（エントリー）</h3>
+                    <div class="trend-indicator" id="trend-15m">
+                        <span class="trend-label">トレンド:</span>
+                        <span class="trend-value">---</span>
+                    </div>
+                    <div class="indicators">
+                        <div class="indicator">
+                            <span>MA20:</span>
+                            <span id="ma20-15m">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>MA50:</span>
+                            <span id="ma50-15m">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>RSI:</span>
+                            <span id="rsi-15m">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>MACD:</span>
+                            <span id="macd-15m">---</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1分足 -->
+                <div class="timeframe-card">
+                    <h3>1分足（タイミング）</h3>
+                    <div class="trend-indicator" id="trend-1m">
+                        <span class="trend-label">トレンド:</span>
+                        <span class="trend-value">---</span>
+                    </div>
+                    <div class="indicators">
+                        <div class="indicator">
+                            <span>MA20:</span>
+                            <span id="ma20-1m">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>MA50:</span>
+                            <span id="ma50-1m">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>RSI:</span>
+                            <span id="rsi-1m">---</span>
+                        </div>
+                        <div class="indicator">
+                            <span>MACD:</span>
+                            <span id="macd-1m">---</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- エントリーアドバイス -->
+        <section class="entry-advice">
+            <h2>💡 エントリーアドバイス</h2>
+            <div class="advice-cards">
+                <div class="advice-card long-card">
+                    <h3>🟢 ロングエントリー</h3>
+                    <div id="long-advice" class="advice-content">
+                        <div class="advice-status">待機中</div>
+                    </div>
+                </div>
+                <div class="advice-card short-card">
+                    <h3>🔴 ショートエントリー</h3>
+                    <div id="short-advice" class="advice-content">
+                        <div class="advice-status">待機中</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- トレードアクションプラン -->
+        <section class="action-plan">
+            <h2>📋 推奨アクションプラン</h2>
+            <div id="action-plan-content" class="plan-content">
+                <p>分析を実行中...</p>
+            </div>
+        </section>
+
+        <!-- リスク管理 -->
+        <section class="risk-management">
+            <h2>⚠️ リスク管理</h2>
+            <div class="risk-info">
+                <div class="risk-item">
+                    <label>推奨ロット:</label>
+                    <span id="recommended-lot">0.01</span>
+                </div>
+                <div class="risk-item">
+                    <label>ストップロス:</label>
+                    <span id="stop-loss">---</span>
+                </div>
+                <div class="risk-item">
+                    <label>利確目標:</label>
+                    <span id="take-profit">---</span>
+                </div>
+                <div class="risk-item">
+                    <label>リスクリワード:</label>
+                    <span id="risk-reward">1:2</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>⚠️ このツールは教育目的です。実際のトレードは自己責任で行ってください。</p>
+            <button id="refresh-btn" class="refresh-btn">🔄 データを更新</button>
+        </footer>
+    </div>
+
+    <script src="fx-scalping.js"></script>
+</body>
+</html>

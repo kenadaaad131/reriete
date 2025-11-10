@@ -1,0 +1,506 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.current-time {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.pair-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pair-selector select {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    color: #667eea;
+}
+
+section {
+    padding: 25px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+section h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* 経済指標カレンダー */
+.economic-calendar {
+    background: #fff9e6;
+}
+
+.calendar-events {
+    display: grid;
+    gap: 15px;
+}
+
+.calendar-event {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #ffa500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.calendar-event.high-impact {
+    border-left-color: #ff4444;
+    background: #fff5f5;
+}
+
+.calendar-event.medium-impact {
+    border-left-color: #ffa500;
+}
+
+.calendar-event.low-impact {
+    border-left-color: #4caf50;
+}
+
+.event-time {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+    min-width: 80px;
+}
+
+.event-name {
+    flex: 1;
+    font-weight: 600;
+}
+
+.event-impact {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.impact-high {
+    background: #ff4444;
+    color: white;
+}
+
+.impact-medium {
+    background: #ffa500;
+    color: white;
+}
+
+.impact-low {
+    background: #4caf50;
+    color: white;
+}
+
+.market-advice {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    font-weight: 600;
+}
+
+.market-advice.warning {
+    border-left-color: #ff4444;
+    background: #fff5f5;
+    color: #d32f2f;
+}
+
+.market-advice.caution {
+    border-left-color: #ffa500;
+    background: #fff9e6;
+    color: #f57c00;
+}
+
+.market-advice.safe {
+    border-left-color: #4caf50;
+    background: #f1f8f4;
+    color: #2e7d32;
+}
+
+/* 現在のステータス */
+.current-status {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    background: #f8f9fa;
+}
+
+.price-display, .signal-display {
+    text-align: center;
+}
+
+.price-display h3, .signal-display h3 {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.current-price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.price-change {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.price-change.up {
+    color: #4caf50;
+}
+
+.price-change.down {
+    color: #f44336;
+}
+
+.signal-badge {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.signal-badge.strong-long {
+    background: #4caf50;
+    color: white;
+}
+
+.signal-badge.long {
+    background: #8bc34a;
+    color: white;
+}
+
+.signal-badge.neutral {
+    background: #9e9e9e;
+    color: white;
+}
+
+.signal-badge.short {
+    background: #ff9800;
+    color: white;
+}
+
+.signal-badge.strong-short {
+    background: #f44336;
+    color: white;
+}
+
+.signal-strength {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+/* タイムフレーム分析 */
+.timeframes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.timeframe-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #e0e0e0;
+}
+
+.timeframe-card h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.trend-indicator {
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.trend-indicator.bullish {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+}
+
+.trend-indicator.bearish {
+    background: linear-gradient(135deg, #f44336 0%, #ff5722 100%);
+    color: white;
+}
+
+.trend-indicator.neutral {
+    background: #e0e0e0;
+    color: #666;
+}
+
+.indicators {
+    display: grid;
+    gap: 10px;
+}
+
+.indicator {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.indicator span:first-child {
+    font-weight: 600;
+    color: #666;
+}
+
+.indicator span:last-child {
+    font-weight: 700;
+    color: #333;
+}
+
+/* エントリーアドバイス */
+.advice-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.advice-card {
+    padding: 25px;
+    border-radius: 15px;
+    border: 3px solid;
+}
+
+.long-card {
+    background: #f1f8f4;
+    border-color: #4caf50;
+}
+
+.short-card {
+    background: #fff5f5;
+    border-color: #f44336;
+}
+
+.advice-card h3 {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.advice-content {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.advice-status {
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    color: #666;
+}
+
+.advice-status.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 1.1rem;
+}
+
+.entry-conditions {
+    margin-top: 15px;
+}
+
+.entry-conditions ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.entry-conditions li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+.entry-conditions li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: #4caf50;
+}
+
+.short-card .entry-conditions li:before {
+    color: #f44336;
+}
+
+/* アクションプラン */
+.plan-content {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid #667eea;
+}
+
+.plan-content p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.plan-content strong {
+    color: #667eea;
+}
+
+.plan-step {
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border-left: 3px solid #667eea;
+}
+
+.plan-step:last-child {
+    margin-bottom: 0;
+}
+
+/* リスク管理 */
+.risk-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.risk-item {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.risk-item label {
+    display: block;
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.risk-item span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* フッター */
+footer {
+    background: #f8f9fa;
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+}
+
+footer p {
+    color: #f57c00;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.refresh-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.refresh-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.refresh-btn:active {
+    transform: translateY(0);
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .timeframes,
+    .advice-cards,
+    .risk-info {
+        grid-template-columns: 1fr;
+    }
+
+    .current-price {
+        font-size: 2rem;
+    }
+}
